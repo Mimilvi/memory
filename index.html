@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Железные легенды | ВАЗ-2105 & ИЖ Планета-5</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo"><i class="fas fa-skull"></i> IRON<span class="logo-accent">MEMORY</span></div>
+        <ul class="nav-links">
+    <li><a href="#" data-page="home" class="active">Главная</a></li>
+    <li><a href="#" data-page="legends">Легенды</a></li>
+    <li><a href="#" data-page="gallery">Галерея</a></li>
+</ul>
+    </div>
+</nav>
+
+<main id="main-content">
+    <div id="page-render"></div>
+</main>
+
+<footer>
+    <p><i class="fas fa-car"></i> ВАЗ-2105 <i class="fas fa-motorcycle"></i> ИЖ Планета-5</p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem;">Две легенды — одна память. Навсегда в сердце.</p>
+</footer>
+
+<!-- Модальное окно для деталей -->
+<div id="detailModal" class="modal">
+    <div class="modal-content">
+        <i class="fas fa-cog"></i>
+        <h3 id="modalTitle">Детали</h3>
+        <p id="modalText">Информация о технике</p>
+        <button class="close-modal" id="closeModalBtn">Закрыть</button>
+    </div>
+</div>
+
+<!-- Модальное окно для просмотра фото -->
+<div id="photoViewModal" class="modal photo-modal">
+    <div class="modal-content photo-modal-content">
+        <img id="fullImageView" src="" alt="Фото техники">
+        <button class="close-modal" id="closePhotoModal">Закрыть</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

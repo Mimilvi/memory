@@ -1,0 +1,431 @@
+/* style.css - Брутальный мужской стиль для сайта памяти о ВАЗ-2105 и ИЖ Планета-5 */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: #0a0a0a;
+    color: #d4d4d4;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Тёмная, индустриальная гамма */
+:root {
+    --dark-bg: #0a0a0a;
+    --dark-card: #111111;
+    --dark-card-hover: #1a1a1a;
+    --steel: #8a8a8a;
+    --steel-light: #b0b0b0;
+    --rust: #6b3a2a;
+    --rust-bright: #8b4a35;
+    --accent-red: #9e2a2a;
+    --accent-red-hover: #c43a3a;
+    --border-dark: #2a2a2a;
+    --text-muted: #6a6a6a;
+}
+
+/* Кастомный скролл */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--steel);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-red);
+}
+
+/* Навигация */
+.navbar {
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--accent-red);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.nav-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.logo {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    color: var(--steel-light);
+}
+.logo i {
+    color: var(--accent-red);
+    margin-right: 5px;
+}
+.logo-accent {
+    color: var(--accent-red);
+}
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+.nav-links a {
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--steel-light);
+    transition: 0.3s ease;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    position: relative;
+}
+.nav-links a:hover, .nav-links a.active {
+    color: var(--accent-red);
+}
+.nav-links a.active::after {
+    content: '●';
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.5rem;
+    color: var(--accent-red);
+}
+
+/* Hero секция */
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(0,0,0,0.85), rgba(0,0,0,0.95)), url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+    background-attachment: fixed;
+    position: relative;
+}
+.hero-content {
+    max-width: 800px;
+    padding: 2rem;
+    animation: fadeInUp 1s ease;
+}
+.hero h1 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: var(--steel-light);
+    text-transform: uppercase;
+}
+.hero h1 span {
+    color: var(--accent-red);
+}
+.hero p {
+    font-size: 1.2rem;
+    color: var(--steel);
+    margin: 1rem 0;
+}
+.hero i {
+    font-size: 3rem;
+    color: var(--accent-red);
+    margin: 0 0.5rem;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+/* Контейнер */
+.container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+/* Карточки */
+.card {
+    background: var(--dark-card);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-dark);
+    transition: all 0.3s;
+}
+.card:hover {
+    background: var(--dark-card-hover);
+    border-color: var(--accent-red);
+    transform: translateY(-3px);
+}
+
+h2 {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--steel-light);
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--accent-red);
+    padding-left: 1rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--steel-light);
+    margin-bottom: 0.5rem;
+}
+
+/* Грид для легенд (2 карточки) */
+.legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+.legend-card {
+    background: #0d0d0d;
+    border: 1px solid var(--border-dark);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+.legend-card:hover {
+    border-color: var(--accent-red);
+    transform: translateY(-5px);
+}
+.legend-image {
+    height: 260px;
+    background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--border-dark);
+    position: relative;
+}
+.legend-image i {
+    font-size: 6rem;
+    color: var(--steel);
+}
+.legend-info {
+    padding: 1.8rem;
+}
+.legend-info h3 {
+    margin-bottom: 0.5rem;
+    font-size: 1.6rem;
+}
+.legend-info p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+.spec-badge {
+    display: inline-block;
+    background: var(--accent-red);
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.8rem;
+    border-radius: 3px;
+    margin-top: 0.5rem;
+    font-weight: 600;
+}
+.spec-list {
+    margin-top: 1rem;
+    list-style: none;
+}
+.spec-list li {
+    font-size: 0.85rem;
+    color: var(--steel);
+    padding: 0.2rem 0;
+    border-bottom: 1px dashed var(--border-dark);
+}
+.spec-list li i {
+    width: 25px;
+    color: var(--accent-red);
+}
+
+/* Галерея */
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+.gallery-item {
+    background: #0d0d0d;
+    border: 1px solid var(--border-dark);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.gallery-item:hover {
+    border-color: var(--accent-red);
+    transform: scale(1.02);
+}
+.gallery-item i {
+    font-size: 3rem;
+    color: var(--steel);
+}
+.gallery-item span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.8);
+    padding: 0.5rem;
+    font-size: 0.7rem;
+    text-align: center;
+    color: var(--steel-light);
+}
+
+/* Таймлайн памяти */
+.memory-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin: 2rem 0;
+}
+.memory-item {
+    background: #0d0d0d;
+    padding: 1.2rem 1.5rem;
+    border-left: 4px solid var(--accent-red);
+    transition: 0.2s;
+}
+.memory-item:hover {
+    background: #121212;
+}
+.memory-year {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    color: var(--accent-red);
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+.memory-text {
+    color: var(--steel);
+}
+
+/* Кнопка */
+.btn-primary {
+    background: transparent;
+    border: 2px solid var(--accent-red);
+    padding: 0.7rem 2rem;
+    border-radius: 0;
+    color: var(--accent-red);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.btn-primary:hover {
+    background: var(--accent-red);
+    color: white;
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    backdrop-filter: blur(5px);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: #111;
+    max-width: 500px;
+    width: 90%;
+    padding: 2rem;
+    border-radius: 0;
+    text-align: center;
+    border: 1px solid var(--accent-red);
+}
+.modal-content i {
+    font-size: 3rem;
+    color: var(--accent-red);
+    margin-bottom: 1rem;
+}
+.modal-content h3 {
+    color: var(--steel-light);
+}
+.close-modal {
+    background: var(--accent-red);
+    border: none;
+    padding: 0.6rem 1.6rem;
+    border-radius: 0;
+    color: white;
+    font-weight: 600;
+    margin-top: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.close-modal:hover {
+    background: var(--accent-red-hover);
+}
+
+/* Фото-модалка */
+.photo-modal .modal-content {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+.photo-modal img {
+    max-width: 90vw;
+    max-height: 80vh;
+    border: 2px solid var(--accent-red);
+}
+
+footer {
+    background: #050505;
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--accent-red);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* Адаптивность */
+@media (max-width: 800px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .nav-links {
+        gap: 1.2rem;
+    }
+    .hero h1 {
+        font-size: 2rem;
+    }
+    h2 {
+        font-size: 1.5rem;
+    }
+    .container {
+        padding: 2rem 1rem;
+    }
+    .legend-grid {
+        grid-template-columns: 1fr;
+    }
+}
